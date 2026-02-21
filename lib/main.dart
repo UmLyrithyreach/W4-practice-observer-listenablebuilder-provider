@@ -1,3 +1,5 @@
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '2_download_app/ui/providers/theme_color_provider.dart';
@@ -6,7 +8,7 @@ import '2_download_app/ui/screens/downloads/downloads_screen.dart';
 import '2_download_app/ui/theme/theme.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(DevicePreview(builder: (context) => MyApp(), enabled: !kReleaseMode));
 }
 
 class MyApp extends StatefulWidget {
@@ -19,7 +21,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   int _currentIndex = 1;
 
-  final List<Widget> _pages =  [DownloadsScreen(), SettingsScreen()];
+  final List<Widget> _pages = [DownloadsScreen(), SettingsScreen()];
 
   @override
   Widget build(BuildContext context) {
