@@ -11,4 +11,5 @@ enum ThemeColor {
   Color get backgroundColor => color.withAlpha(100);
 }
 
-ThemeColor currentThemeColor = ThemeColor.blue;
+// AI help me with this
+final themeColorNotifier = ValueNotifier<ThemeColor>(ThemeColor.blue);
